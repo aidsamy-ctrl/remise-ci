@@ -1,9 +1,12 @@
 ﻿<?php
+require_once __DIR__ . '/../src/Remise.php';
+
 $resultat = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['montant']) && is_numeric($_POST['montant'])) {
     $montant = (float) $_POST['montant'];
-    $resultat = $montant * 0.10;
+    $remise = new Remise();
+    $resultat = $remise->calcul($montant);
 }
 ?>
 <!DOCTYPE html>
